@@ -47,7 +47,7 @@ def draw_plot(points):
     axes.axhline(0, color="black", linewidth=1)
     axes.axvline(0, color="black", linewidth=1)
     axes.grid(True, linestyle=":", alpha=0.6)
-
+    ## rysowanie lini czerwonej zielonej niebieskiej i danych do nich
     for index, (name, z, color) in enumerate(points):
         axes.annotate("", xy=(z.real, z.imag), xytext=(0, 0),
                       arrowprops=dict(arrowstyle="->", color=color, linewidth=2))
@@ -67,7 +67,7 @@ def draw_plot(points):
             arc = Arc((0, 0), arc_radius * 2, arc_radius * 2, angle=0,
                       theta1=theta1, theta2=theta2, color=color, linewidth=2.2, zorder=4)
             axes.add_patch(arc)
-
+            ## Kat liczenie radiana pi do czegos zrozumianego dla czlowieka
             mid_angle_rad = math.radians(angle / 2)
             label_radius = arc_radius + limit * 0.06
             axes.text(label_radius * math.cos(mid_angle_rad),
